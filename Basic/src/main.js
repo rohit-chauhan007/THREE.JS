@@ -1,30 +1,72 @@
 import './style.css'
-
 import * as THREE from 'three'
+// import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+// import { float } from 'three/src/nodes/tsl/TSLCore.js';
 
-//scene 
+
+
+// //scene 
+// const timer = new THREE.Timer();
 const scene = new THREE.Scene();
 
-//3-D object - mesh (geometry,material);
-//geomatry
-const geometry = new THREE.BoxGeometry(1,1,1);
-//material 
-const material = new THREE.MeshBasicMaterial({color:0xff0000});
-//mesh 
+// //resize
+// const size = {
+//     width : window.innerWidth,
+//     height : window.innerHeight,
+// }
+
+
+// //3-D object - mesh (geometry,material);
+//geomatry 
+const geometry = new THREE.SphereGeometry( 15, 32, 16 );
+// //custom geometry 
+// const geometry = new THREE.BufferGeometry();
+// const count = 50;
+
+// const positionArray = new Float32Array(count*3*3);
+// for (let i = 0; i < count*3*3; i++){
+//     positionArray[i] = (Math.random() - 0.5) * 4;
+// };
+// geometry.setAttribute("position",new THREE.BufferAttribute(positionArray,3))
+// //material 
+const material = new THREE.MeshBasicMaterial({color:"#ff4400",wireframe:true});
+// //mesh 
 const cube = new THREE.Mesh(geometry,material);
 scene.add(cube);
 
 
-//Camera 
+// //Camera 
 const camera = new THREE.PerspectiveCamera(
     75,
-    window.innerWidth / window.innerHeight,
+    size.width / size.height,
     0.1,
     100);
-//render(projector);
+// //render(projector);
 camera.position.z=3;
+// camera.lookAt(0,0,0);
 const canvas = document.querySelector("#webgl");
-const renderer = new THREE.WebGLRenderer({canvas:canvas});
-renderer.setSize(window.innerWidth,window.innerHeight);
+const renderer = new THREE.WebGLRenderer({ canvas });
+renderer.setSize(size.width,size.height);
 
-renderer.render(scene,camera);
+// //orbitcotrol
+// const controls  = new OrbitControls(camera,renderer.domElement);
+// controls.dampingFactor = 1;
+// window.addEventListener("resize",() => {
+//    size.width = window.innerWidth;
+//    size.height = window.innerHeight;
+//    camera.aspect = size.width / size.height;
+//    camera.updateProjectionMatrix();
+
+//    renderer.setSize(size.width,size.height);
+// })
+// function animate() {
+// timer.update();
+ 
+// const delta = timer.getDelta();
+// cube.rotation.x += delta * 1;
+// cube.rotation.y += delta * 1; 
+// renderer.render(scene,camera);
+// requestAnimationFrame(animate);
+// };
+// animate();
+
