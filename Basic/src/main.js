@@ -1,6 +1,6 @@
 import './style.css'
 import * as THREE from 'three'
-// import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 // import { float } from 'three/src/nodes/tsl/TSLCore.js';
 
 
@@ -11,14 +11,14 @@ const scene = new THREE.Scene();
 
 //resize
 const size = {
-    width : window.innerWidth,
-    height : window.innerHeight,
+    width: window.innerWidth,
+    height: window.innerHeight,
 }
 
 
 // //3-D object - mesh (geometry,material);
 //geomatry 
-const geometry = new THREE.SphereGeometry( 15, 32, 16 );
+const geometry = new THREE.SphereGeometry(15, 32, 16);
 // //custom geometry 
 // const geometry = new THREE.BufferGeometry();
 // const count = 50;
@@ -29,9 +29,9 @@ const geometry = new THREE.SphereGeometry( 15, 32, 16 );
 // };
 // geometry.setAttribute("position",new THREE.BufferAttribute(positionArray,3))
 // //material 
-const material = new THREE.MeshBasicMaterial({color:"#ff4400",wireframe:true});
+const material = new THREE.MeshBasicMaterial({ color: "#ff4400", wireframe: true });
 // //mesh 
-const cube = new THREE.Mesh(geometry,material);
+const cube = new THREE.Mesh(geometry, material);
 scene.add(cube);
 
 
@@ -42,31 +42,30 @@ const camera = new THREE.PerspectiveCamera(
     0.1,
     100);
 // //render(projector);
-camera.position.z=3;
-// camera.lookAt(0,0,0);
+camera.position.z = 3;
+camera.lookAt(0, 0, 0);
 const canvas = document.querySelector("#webgl");
 const renderer = new THREE.WebGLRenderer({ canvas });
-renderer.setSize(size.width,size.height);
+renderer.setSize(size.width, size.height);
 
 // //orbitcotrol
-// const controls  = new OrbitControls(camera,renderer.domElement);
-// controls.dampingFactor = 1;
-window.addEventListener("resize",() => {
-   size.width = window.innerWidth;
-   size.height = window.innerHeight;
-   camera.aspect = size.width / size.height;
-   camera.updateProjectionMatrix();
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.dampingFactor = 1;
+window.addEventListener("resize", () => {
+    size.width = window.innerWidth;
+    size.height = window.innerHeight;
+    camera.aspect = size.width / size.height;
+    camera.updateProjectionMatrix();
 
-   renderer.setSize(size.width,size.height);
+    renderer.setSize(size.width, size.height);
 })
 function animate() {
-timer.update();
- 
-// const delta = timer.getDelta();
-cube.rotation.x += delta * 1;
-cube.rotation.y += delta * 1; 
-renderer.render(scene,camera);
-requestAnimationFrame(animate);
+    timer.update();
+    const delta = timer.getDelta();
+    cube.rotation.x += delta * 1;
+    cube.rotation.y += delta * 1;
+    renderer.render(scene, camera);
+    requestAnimationFrame(animate);
 };
 animate();
 
