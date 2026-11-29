@@ -18,16 +18,16 @@ const size = {
 
 // //3-D object - mesh (geometry,material);
 //geomatry 
-const geometry = new THREE.SphereGeometry(15, 32, 16);
-// //custom geometry 
-// const geometry = new THREE.BufferGeometry();
-// const count = 50;
+// const geometry = new THREE.SphereGeometry(15, 32, 16);
+//custom geometry 
+const geometry = new THREE.BufferGeometry();
+const count = 50;
 
-// const positionArray = new Float32Array(count*3*3);
-// for (let i = 0; i < count*3*3; i++){
-//     positionArray[i] = (Math.random() - 0.5) * 4;
-// };
-// geometry.setAttribute("position",new THREE.BufferAttribute(positionArray,3))
+const positionArray = new Float32Array(count*3*3);
+for (let i = 0; i < count*3*3; i++){
+    positionArray[i] = (Math.random() - 0.5) * 4;
+};
+geometry.setAttribute("position",new THREE.BufferAttribute(positionArray,3))
 // //material 
 const material = new THREE.MeshBasicMaterial({ color: "#ff4400", wireframe: true });
 // //mesh 
