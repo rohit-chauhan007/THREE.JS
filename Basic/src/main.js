@@ -59,14 +59,14 @@ renderer.setSize(size.width,size.height);
 
 //    renderer.setSize(size.width,size.height);
 // })
-// function animate() {
-// timer.update();
+function animate() {
+timer.update();
  
 // const delta = timer.getDelta();
-// cube.rotation.x += delta * 1;
-// cube.rotation.y += delta * 1; 
-// renderer.render(scene,camera);
-// requestAnimationFrame(animate);
-// };
-// animate();
+cube.rotation.x += delta * 1;
+cube.rotation.y += delta * 1; 
+renderer.render(scene,camera);
+requestAnimationFrame(animate);
+};
+animate();
 
