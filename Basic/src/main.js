@@ -9,11 +9,11 @@ import * as THREE from 'three'
 // const timer = new THREE.Timer();
 const scene = new THREE.Scene();
 
-// //resize
-// const size = {
-//     width : window.innerWidth,
-//     height : window.innerHeight,
-// }
+//resize
+const size = {
+    width : window.innerWidth,
+    height : window.innerHeight,
+}
 
 
 // //3-D object - mesh (geometry,material);
@@ -51,14 +51,14 @@ renderer.setSize(size.width,size.height);
 // //orbitcotrol
 // const controls  = new OrbitControls(camera,renderer.domElement);
 // controls.dampingFactor = 1;
-// window.addEventListener("resize",() => {
-//    size.width = window.innerWidth;
-//    size.height = window.innerHeight;
-//    camera.aspect = size.width / size.height;
-//    camera.updateProjectionMatrix();
+window.addEventListener("resize",() => {
+   size.width = window.innerWidth;
+   size.height = window.innerHeight;
+   camera.aspect = size.width / size.height;
+   camera.updateProjectionMatrix();
 
-//    renderer.setSize(size.width,size.height);
-// })
+   renderer.setSize(size.width,size.height);
+})
 function animate() {
 timer.update();
  
