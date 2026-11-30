@@ -48,10 +48,10 @@ const camera = new THREE.PerspectiveCamera(
 camera.position.z = 3;
 
 
-//gui contorls
-// gui.add(cube.position,'x').min(-3).max(3).name("position x");
-// gui.add(cube.position,'y').min(-3).max(3).name("position y");
-// gui.add(cube.position,'z').min(-3).max(3).name("position z");
+// gui contorls
+gui.add(cube.position,'x').min(-3).max(3).name("position x");
+gui.add(cube.position,'y').min(-3).max(3).name("position y");
+gui.add(cube.position,'z').min(-3).max(3).name("position z");
 
 
 camera.lookAt(0, 0, 0);
