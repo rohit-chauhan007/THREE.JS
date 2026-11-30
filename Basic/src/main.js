@@ -8,11 +8,20 @@ import GUI from 'lil-gui'
 const timer = new THREE.Timer();
 const gui = new GUI();
 const textureLoader = new THREE.TextureLoader();
-const texture = textureLoader.load('https://images.unsplash.com/photo-1495578942200-c5f5d2137def?q=80&w=1175&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');
+const wall= textureLoader.load(
+'./stacked_brick_wall_diff_4k.jpg',(()=>{
+     console.log("texture Loaded");
+}),(() =>{
+    console.log("proccess");
+}),
+(() => {
+    console.log("error");
+}));
+wall.colorSpace = THREE.NoColorSpace;
 // //scene 
 // const timer = new THREE.Timer();
 const scene = new THREE.Scene();
-
+scene.background = new THREE.Color("#3d3e3d");
 //resize
 const size = {
     width: window.innerWidth,
@@ -25,7 +34,8 @@ const property = {
 
 // //3-D object - mesh (geometry,material);
 //geomatry 
-const geometry = new THREE.BoxGeometry(1,1,1);
+// const geometry = new THREE.BoxGeometry(1,1,1);
+const geometry = new THREE.SphereGeometry( 15, 32, 16 );
 //custom geometry 
 // const geometry = new THREE.BufferGeometry();
 // const count = 50;
@@ -36,13 +46,15 @@ const geometry = new THREE.BoxGeometry(1,1,1);
 // };
 // geometry.setAttribute("position",new THREE.BufferAttribute(positionArray,3))
 // //material 
-const material = new THREE.MeshBasicMaterial({ 
-    map:texture,
+const material = new THREE.MeshStandardMaterial({
+   normalMap:wall,
+
 });
 // //mesh 
 const cube = new THREE.Mesh(geometry, material);
 
 scene.add(cube);
+
 
 
 // //Camera 
@@ -98,8 +110,8 @@ window.addEventListener("resize", () => {
 function animate() {
     timer.update();
     const delta = timer.getDelta();
-    cube.rotation.x += delta * 1;
-    cube.rotation.y += delta * 1;
+    // cube.rotation.x += delta * 1;
+    // cube.rotation.y += delta * 1;
     renderer.render(scene, camera);
     requestAnimationFrame(animate);
 };
