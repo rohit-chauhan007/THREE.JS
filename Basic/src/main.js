@@ -17,7 +17,10 @@ const size = {
     width: window.innerWidth,
     height: window.innerHeight,
 }
-
+//color
+const property = {
+    color : "#00ff00"
+}
 
 // //3-D object - mesh (geometry,material);
 //geomatry 
@@ -64,6 +67,9 @@ positonFolder.add(cube.position,'z').min(-3).max(3).name("position z");
 gui.add(cube,"visible");
 gui.add(material,'wireframe');
 
+gui.addColor(property,"color").onChange(() => {
+   material.color.set(property.color);
+});
 
 camera.lookAt(0, 0, 0);
 const canvas = document.querySelector("#webgl");
