@@ -64,6 +64,11 @@ const positonFolder  = gui.addFolder("position");
 positonFolder.add(cube.position,'x').min(-3).max(3).name("position x");
 positonFolder.add(cube.position,'y').min(-3).max(3).name("position y");
 positonFolder.add(cube.position,'z').min(-3).max(3).name("position z");
+
+const rotationFolder  = gui.addFolder("rotation");
+rotationFolder.add(cube.rotation,'x').min(-3).max(3).name("rotation x");
+rotationFolder.add(cube.rotation,'y').min(-3).max(3).name("rotation y");
+rotationFolder.add(cube.rotation,'z').min(-3).max(3).name("rotation z");
 gui.add(cube,"visible");
 gui.add(material,'wireframe');
 
