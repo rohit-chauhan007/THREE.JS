@@ -7,7 +7,8 @@ import GUI from 'lil-gui'
 
 const timer = new THREE.Timer();
 const gui = new GUI();
-
+const textureLoader = new THREE.TextureLoader();
+const texture = textureLoader.load('https://images.unsplash.com/photo-1495578942200-c5f5d2137def?q=80&w=1175&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');
 // //scene 
 // const timer = new THREE.Timer();
 const scene = new THREE.Scene();
@@ -24,7 +25,7 @@ const property = {
 
 // //3-D object - mesh (geometry,material);
 //geomatry 
-const geometry = new THREE.SphereGeometry(15, 32, 16);
+const geometry = new THREE.BoxGeometry(1,1,1);
 //custom geometry 
 // const geometry = new THREE.BufferGeometry();
 // const count = 50;
@@ -35,7 +36,9 @@ const geometry = new THREE.SphereGeometry(15, 32, 16);
 // };
 // geometry.setAttribute("position",new THREE.BufferAttribute(positionArray,3))
 // //material 
-const material = new THREE.MeshBasicMaterial({ color: "#ff4400", wireframe: true });
+const material = new THREE.MeshBasicMaterial({ 
+    map:texture,
+});
 // //mesh 
 const cube = new THREE.Mesh(geometry, material);
 
