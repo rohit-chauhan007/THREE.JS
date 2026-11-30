@@ -35,6 +35,7 @@ const geometry = new THREE.SphereGeometry(15, 32, 16);
 const material = new THREE.MeshBasicMaterial({ color: "#ff4400", wireframe: true });
 // //mesh 
 const cube = new THREE.Mesh(geometry, material);
+
 scene.add(cube);
 
 
@@ -49,9 +50,19 @@ camera.position.z = 3;
 
 
 // gui contorls
-gui.add(cube.position,'x').min(-3).max(3).name("position x");
-gui.add(cube.position,'y').min(-3).max(3).name("position y");
-gui.add(cube.position,'z').min(-3).max(3).name("position z");
+// gui.add(cube.position,'x').min(-3).max(3).name("position x");
+// gui.add(cube.position,'y').min(-3).max(3).name("position y");
+// gui.add(cube.position,'z').min(-3).max(3).name("position z");
+
+
+
+//gui folder
+const positonFolder  = gui.addFolder("position");
+positonFolder.add(cube.position,'x').min(-3).max(3).name("position x");
+positonFolder.add(cube.position,'y').min(-3).max(3).name("position y");
+positonFolder.add(cube.position,'z').min(-3).max(3).name("position z");
+gui.add(cube,"visible");
+gui.add(material,'wireframe');
 
 
 camera.lookAt(0, 0, 0);
