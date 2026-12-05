@@ -2,6 +2,7 @@ import './style.css'
 import * as THREE from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import GUI from 'lil-gui'
+import { color } from 'three/src/nodes/tsl/TSLCore.js';
 
 // import { float } from 'three/src/nodes/tsl/TSLCore.js';
 
@@ -30,13 +31,44 @@ const size = {
     height: window.innerHeight,
 }
 
+//light 
+
 //color
 const property = {
     color : "#00ff00"
 }
+
+
 //lighting
-const light = new THREE.AmbientLight( 0x404040,1);
-scene.add(light);
+const ambientLight = new THREE.AmbientLight("#ffffff",0.5);
+scene.add(ambientLight);
+/*
+const directionalLight = new THREE.DirectionalLight("#ffffff",2);
+directionalLight.position.set(-2,0,0);
+scene.add(directionalLight);
+const directionalLightHelper  = new THREE.DirectionalLightHelper(directionalLight);
+scene.add(directionalLightHelper);
+
+
+const directionalLightFolder  = gui.addFolder("position");
+directionalLightFolder.add(directionalLight.position,'x').min(-3).max(3).name("lightposition x");
+directionalLightFolder.add(directionalLight.position,'y').min(-3).max(3).name("lightposition y");
+directionalLightFolder.add(directionalLight.position,'z').min(-3).max(3).name("lightposition z");*/
+
+const pointLight = new THREE.PointLight("#00ff00",2,10);
+pointLight.position.set(2,2,2);
+scene.add(pointLight);
+const pointLightHelper = new THREE.PointLightHelper(pointLight);
+scene.add(pointLightHelper);
+
+const pointLightRotationFolder  = gui.addFolder("pointLightRotation");
+pointLightRotationFolder.add(pointLight.rotation,'x').min(-3).max(3).name("lightrotation x");
+pointLightRotationFolder.add(pointLight.rotation,'y').min(-3).max(3).name("lightrotation y");
+pointLightRotationFolder.add(pointLight.rotation,'z').min(-3).max(3).name("lightrotation z");
+const pointLightFolder  = gui.addFolder("position");
+pointLightFolder.add(pointLight.position,'x').min(-3).max(3).name("lightposition x");
+pointLightFolder.add(pointLight.position,'y').min(-3).max(3).name("lightposition y");
+pointLightFolder.add(pointLight.position,'z').min(-3).max(3).name("lightposition z");
 // //3-D object - mesh (geometry,material);
 //geomatry 
 const geometry = new THREE.BoxGeometry(1,1,1);
@@ -51,7 +83,7 @@ const geometry = new THREE.BoxGeometry(1,1,1);
 // };
 // geometry.setAttribute("position",new THREE.BufferAttribute(positionArray,3))
 // //material 
-const material = new THREE.MeshMatcapMaterial({
+const material = new THREE.MeshStandardMaterial({
 color:"rgb(255, 6, 6)"
   
 });
@@ -91,9 +123,18 @@ rotationFolder.add(cube.rotation,'z').min(-3).max(3).name("rotation z");
 gui.add(cube,"visible");
 gui.add(material,'wireframe');
 
+//ligh folder
+// const lightFolder = gui.addFolder("light");
+// lightFolder.add(light.position,"x").min(-3).max(3).step(0.1).name("position x");
+// lightFolder.add(light.position,"y").min(-3).max(3).name("position y");
+// lightFolder.add(light.position,"z").min(-3).max(3).name("position z");
+
+
+
 gui.addColor(property,"color").onChange(() => {
    material.color.set(property.color);
 });
+
 
 camera.lookAt(0, 0, 0);
 const canvas = document.querySelector("#webgl");
