@@ -7,14 +7,15 @@ const textureLoader = new THREE.TextureLoader();
 const diffTexture = textureLoader.load("./white_stucco_diff_4k.jpg");
 const dispTexture = textureLoader.load("./white_stucco_disp_4k.png");
 const rockTexture = textureLoader.load("./rock.jpg");
-const textureBg = textureLoader.load("./bg.jpg");
+const matCap = textureLoader.load("./image.png");
+
 
 rockTexture.colorSpace =  THREE.SRGBColorSpace
 
 
 const gui =new GUI();
 const scene = new THREE.Scene();
-scene.background = textureBg;
+
 const ambientLight = new THREE.AmbientLight("#ffffff",0.5);
 scene.add(ambientLight);
 const directionalLight = new THREE.DirectionalLight("#ffffff",2);
@@ -29,10 +30,27 @@ lightPositionFolder.add(directionalLight.position,"x").min(-3).max(3).name("dire
 lightPositionFolder.add(directionalLight.position,"y").min(-3).max(3).name("directionLight Position y")
 lightPositionFolder.add(directionalLight.position,"z").min(-3).max(3).name("directionLight Position z")
 
-scene.background = new THREE.Color("#42b3ff");
+
+textureLoader.load(
+  "./backgroun.jpg",
+  (bgTexture) => {
+    bgTexture.colorSpace = THREE.SRGBColorSpace;
+    scene.background = bgTexture;
+  },
+  undefined,
+  () => console.error("Could not load background.jpg")
+);
+scene.fog = new THREE.Fog(
+  "#6f6c6c",
+  2,
+  8
+)
 const geometry = new THREE.SphereGeometry(0.6, 32, 16);
-const material = new THREE.MeshStandardMaterial({
-    map:rockTexture
+const material = new THREE.MeshMatcapMaterial({color:"#ffffff",
+matcap:diffTexture,
+roughness:0.1,
+
+  
 });
 
 const ball = new THREE.Mesh(geometry,material);
@@ -42,12 +60,13 @@ ball.position.set(0,0.6,0);
 
 const groundGeometry = new THREE.PlaneGeometry(6,12);
 const groundMaterial = new THREE.MeshStandardMaterial({color:"#ffffff",
-    map:diffTexture,
-    normalMap:dispTexture,
+    // map:diffTexture,
+    // normalMap:dispTexture,
+   
     roughness:0.8,
 });
 const ground = new THREE.Mesh(groundGeometry,groundMaterial);
-scene.add(ground);
+// scene.add(ground);
 ground.rotation.x = -Math.PI /2.2;
 
 
