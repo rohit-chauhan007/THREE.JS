@@ -4,24 +4,54 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import GUI from 'lil-gui'
 
 const textureLoader = new THREE.TextureLoader();
-const texture = textureLoader.load("./white_stucco_diff_4k.jpg")
+const diffTexture = textureLoader.load("./white_stucco_diff_4k.jpg");
+const dispTexture = textureLoader.load("./white_stucco_disp_4k.png");
+const rockTexture = textureLoader.load("./rock.jpg");
+const textureBg = textureLoader.load("./bg.jpg");
+
+rockTexture.colorSpace =  THREE.SRGBColorSpace
+
 
 const gui =new GUI();
 const scene = new THREE.Scene();
-scene.background = new THREE.Color("#6d6c6c")
+scene.background = textureBg;
+const ambientLight = new THREE.AmbientLight("#ffffff",0.5);
+scene.add(ambientLight);
+const directionalLight = new THREE.DirectionalLight("#ffffff",2);
+directionalLight.position.set(2,2,2);
+const directionLightHelper = new THREE.DirectionalLightHelper(directionalLight);
+scene.add(directionalLight);
+scene.add(directionLightHelper);
+
+//light position folder
+const lightPositionFolder = gui.addFolder("light position");
+lightPositionFolder.add(directionalLight.position,"x").min(-3).max(3).name("directionLight Position x");
+lightPositionFolder.add(directionalLight.position,"y").min(-3).max(3).name("directionLight Position y")
+lightPositionFolder.add(directionalLight.position,"z").min(-3).max(3).name("directionLight Position z")
+
+scene.background = new THREE.Color("#42b3ff");
 const geometry = new THREE.SphereGeometry(0.6, 32, 16);
-const material = new THREE.MeshBasicMaterial({color:"#00ff00"});
+const material = new THREE.MeshStandardMaterial({
+    map:rockTexture
+});
+
 const ball = new THREE.Mesh(geometry,material);
+
 scene.add(ball);
 ball.position.set(0,0.6,0);
 
 const groundGeometry = new THREE.PlaneGeometry(6,12);
-const groundMaterial = new THREE.MeshBasicMaterial({color:"#ffffff",
-    map:texture
+const groundMaterial = new THREE.MeshStandardMaterial({color:"#ffffff",
+    map:diffTexture,
+    normalMap:dispTexture,
+    roughness:0.8,
 });
 const ground = new THREE.Mesh(groundGeometry,groundMaterial);
 scene.add(ground);
-ground.rotation.x = -Math.PI /2.1;
+ground.rotation.x = -Math.PI /2.2;
+
+
+
 
 const camera = new THREE.PerspectiveCamera(
     70,
@@ -55,6 +85,11 @@ const canvas = document.querySelector("#webgl");
 const renderer = new THREE.WebGLRenderer({ canvas });
 renderer.setSize(window.innerWidth,window.innerHeight);
 renderer.render(scene,camera);
+
+renderer.shadowMap.enabled = true;
+directionalLight.castShadow = true;
+ball.castShadow = true;
+ground.receiveShadow = true;
 
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.dampingFactor = 1;
