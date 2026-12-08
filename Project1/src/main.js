@@ -1,6 +1,7 @@
 import './style.css'
 import * as THREE from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import GUI from 'lil-gui'
 
 const textureLoader = new THREE.TextureLoader();
@@ -9,6 +10,7 @@ const dispTexture = textureLoader.load("./white_stucco_disp_4k.png");
 const rockTexture = textureLoader.load("./rock.jpg");
 const matCap = textureLoader.load("./image.png");
 
+const timer = new THREE.Timer();
 
 rockTexture.colorSpace =  THREE.SRGBColorSpace
 
@@ -32,7 +34,7 @@ lightPositionFolder.add(directionalLight.position,"z").min(-3).max(3).name("dire
 
 
 textureLoader.load(
-  "./backgroun.jpg",
+  "./image.png",
   (bgTexture) => {
     bgTexture.colorSpace = THREE.SRGBColorSpace;
     scene.background = bgTexture;
@@ -40,22 +42,127 @@ textureLoader.load(
   undefined,
   () => console.error("Could not load background.jpg")
 );
-scene.fog = new THREE.Fog(
-  "#6f6c6c",
-  2,
-  8
-)
+// scene.fog = new THREE.Fog(
+//   "#6f6c6c",
+//   2,
+//   8
+// )
+
+//3d model 
+
+
+const gltfLoader = new GLTFLoader();
+
+// gltfLoader.load(
+//   '/moon.glb',
+//   (gltf) => {
+//     scene.add(gltf.scene)
+//     scene.colorSpace = new THREE.SRGBColorSpace;
+//     console.log('Model loaded')
+//   },
+//   (progress) => {
+//     console.log('Loading model...')
+//   },
+//   (error) => {
+//     console.error('Model failed to load:', error)
+//   }
+// )
+const danceBtn = document.querySelector("#dance");
+const deathBtn = document.querySelector("#death");
+const runningBtn  = document.querySelector("#running");
+const WalkJumpBtn = document.querySelector("#WalkJump");
+const jumpbtn = document.querySelector("#jump");
+const pauseBtn  =  document.querySelector("#pause");
+
+
+console.log(danceBtn,deathBtn,runningBtn,WalkJumpBtn,jumpbtn);
+let mixer;
+
+gltfLoader.load("/model.glb",(gltf) => {
+  const  model = gltf.scene;
+  scene.add(model);
+  console.log(gltf.animations);
+   model.position.set(0,-1,0)
+   danceBtn.addEventListener("click",()=>{
+      if(gltf.animations && gltf.animations.length){
+    console.log("action")
+    
+    mixer = new THREE.AnimationMixer(model);
+    const action  = mixer.clipAction(gltf.animations[0]);
+    action.play();
+
+  }
+   });
+   deathBtn.addEventListener("click",()=>{
+      if(gltf.animations && gltf.animations.length){
+    console.log("action")
+    
+    mixer = new THREE.AnimationMixer(model);
+    const action  = mixer.clipAction(gltf.animations[1]);
+    action.play();
+
+  }
+   });
+    runningBtn.addEventListener("click",()=>{
+      if(gltf.animations && gltf.animations.length){
+    console.log("action")
+    
+    mixer = new THREE.AnimationMixer(model);
+    const action  = mixer.clipAction(gltf.animations[6]);
+    action.play();
+
+  }
+   });
+    WalkJumpBtn.addEventListener("click",()=>{
+      if(gltf.animations && gltf.animations.length){
+    console.log("action")
+    
+    mixer = new THREE.AnimationMixer(model);
+    const action  = mixer.clipAction(gltf.animations[11]);
+    action.play();
+
+  }
+   });
+    jumpbtn.addEventListener("click",()=>{
+      if(gltf.animations && gltf.animations.length){
+    console.log("action")
+    
+    mixer = new THREE.AnimationMixer(model);
+    const action  = mixer.clipAction(gltf.animations[3]);
+    action.play();
+
+  }
+   });
+    pauseBtn.addEventListener("click",()=>{
+      if(gltf.animations && gltf.animations.length){
+    console.log("action")
+    
+    mixer = new THREE.AnimationMixer(model);
+    action.paused();
+
+  }
+   });
+
+ 
+
+  console.log("Model loaded");
+ 
+},(progress)=>{
+  console.log("model proccessing...",progress);
+},(error)=>{
+console.log("model error.",error);
+})
+
 const geometry = new THREE.SphereGeometry(0.6, 32, 16);
 const material = new THREE.MeshMatcapMaterial({color:"#ffffff",
 matcap:diffTexture,
-roughness:0.1,
 
-  
+
 });
 
 const ball = new THREE.Mesh(geometry,material);
 
-scene.add(ball);
+// scene.add(ball);
 ball.position.set(0,0.6,0);
 
 const groundGeometry = new THREE.PlaneGeometry(6,12);
@@ -73,12 +180,17 @@ ground.rotation.x = -Math.PI /2.2;
 
 
 const camera = new THREE.PerspectiveCamera(
-    70,
+    60,
     window.innerWidth / window.innerHeight,
-    0.1,
-    100
+    0.01,
+    1000
 );
-camera.position.z = 3;
+camera.position.set(0,0,3);
+const cameraPositionFolder = gui.addFolder("camera positio");
+cameraPositionFolder.add(camera.position,"x").step(0.1).min(-3).max(3).name("cameraPosition x");
+cameraPositionFolder.add(camera.position,"y").step(0.1).min(-3).max(3).name("cameraPosition y");
+cameraPositionFolder.add(camera.position,"z").step(0.1).min(-3).max(3).name("cameraPosition z");
+
 
 
 
@@ -113,8 +225,11 @@ ground.receiveShadow = true;
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.dampingFactor = 1;
 function animate() {
-    // timer.update();
-    // const delta = timer.getDelta();
+    timer.update();
+    const delta = timer.getDelta();
+    if(mixer){
+      mixer.update(delta);
+    }
     // cube.rotation.x += delta * 1;
     // cube.rotation.y += delta * 1;
     renderer.render(scene, camera);

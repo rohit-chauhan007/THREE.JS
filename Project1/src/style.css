@@ -9,3 +9,62 @@ body{
   height:100%;
 width:100%;
 }
+#app{
+   height: 100vh;
+   width: 100%;
+   overflow: hidden;
+}
+#dance{
+   position: absolute;
+   top:80%;
+   left: 10%;
+   padding: 1rem 5rem;
+   border-radius: 12px;
+   font-size: 24px;
+   background-color: red;
+}
+#death{
+   position: absolute;
+   top:80%;
+   left: 30%;
+   padding: 1rem 5rem;
+   border-radius: 12px;
+   font-size: 24px;
+   background-color: red;
+}
+#running{
+   position: absolute;
+   top:80%;
+   left: 50%;
+   padding: 1rem 5rem;
+   border-radius: 12px;
+   font-size: 24px;
+   background-color: red;
+}
+#jump{
+   position: absolute;
+   top:80%;
+   left: 70%;
+   padding: 1rem 5rem;
+   border-radius: 12px;
+   font-size: 24px;
+   background-color: red;
+}
+#WalkJump{
+     position: absolute;
+   top:80%;
+   left: 85%;
+   padding: 1rem 5rem;
+   border-radius: 12px;
+   font-size: 24px;
+   background-color: red;
+}
+#pause{
+      position: absolute;
+   top:90%;
+   left: 50%;
+   padding: 1rem 5rem;
+   border-radius: 12px;
+   font-size: 24px;
+   background-color: rgb(64, 0, 255);
+}
