@@ -138,10 +138,14 @@ gltfLoader.load("/model.glb",(gltf) => {
     console.log("action")
     
     mixer = new THREE.AnimationMixer(model);
-    action.paused();
+    // action.paused();
 
   }
    });
+      
+  if(gltf.animations && gltf.animations.length){
+    console.log("lenght found")
+  }
 
  
 
