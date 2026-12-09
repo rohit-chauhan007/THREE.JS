@@ -145,11 +145,9 @@ gltfLoader.load("/model.glb",(gltf) => {
       
   if(gltf.animations && gltf.animations.length){
     console.log("lenght found")
-  }
+  };
 
- 
-
-  console.log("Model loaded");
+     console.log("Model loaded");
  
 },(progress)=>{
   console.log("model proccessing...",progress);
