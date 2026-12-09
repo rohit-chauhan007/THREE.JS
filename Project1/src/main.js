@@ -2,6 +2,7 @@ import './style.css'
 import * as THREE from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
+import {HDRLoader} from 'three/addons/loaders/HDRLoader.js';
 import GUI from 'lil-gui'
 
 const textureLoader = new THREE.TextureLoader();
@@ -20,36 +21,42 @@ const scene = new THREE.Scene();
 
 const ambientLight = new THREE.AmbientLight("#ffffff",0.5);
 scene.add(ambientLight);
-const directionalLight = new THREE.DirectionalLight("#ffffff",2);
-directionalLight.position.set(2,2,2);
-const directionLightHelper = new THREE.DirectionalLightHelper(directionalLight);
-scene.add(directionalLight);
-scene.add(directionLightHelper);
+// const directionalLight = new THREE.DirectionalLight("#ffffff",2);
+// directionalLight.position.set(2,2,2);
+// const directionLightHelper = new THREE.DirectionalLightHelper(directionalLight);
+// scene.add(directionalLight);
+// scene.add(directionLightHelper);
 
 //light position folder
+/*
 const lightPositionFolder = gui.addFolder("light position");
 lightPositionFolder.add(directionalLight.position,"x").min(-3).max(3).name("directionLight Position x");
 lightPositionFolder.add(directionalLight.position,"y").min(-3).max(3).name("directionLight Position y")
-lightPositionFolder.add(directionalLight.position,"z").min(-3).max(3).name("directionLight Position z")
+lightPositionFolder.add(directionalLight.position,"z").min(-3).max(3).name("directionLight Position z")*/
 
 
-textureLoader.load(
-  "./image.png",
-  (bgTexture) => {
-    bgTexture.colorSpace = THREE.SRGBColorSpace;
-    scene.background = bgTexture;
-  },
-  undefined,
-  () => console.error("Could not load background.jpg")
-);
+// textureLoader.load(
+//   "./image.png",
+//   (bgTexture) => {
+//     bgTexture.colorSpace = THREE.SRGBColorSpace;
+//     scene.background = bgTexture;
+//   },
+//   undefined,
+//   () => console.error("Could not load background.jpg")
+// );
 // scene.fog = new THREE.Fog(
 //   "#6f6c6c",
 //   2,
 //   8
 // )
 
-//3d model 
-
+//envirmental map;
+const hdrLoader = new HDRLoader();
+hdrLoader.load("./envMap.hdr",(envMap) => {
+  envMap.mapping =  THREE.EquirectangularReflectionMapping;
+  scene.environment = envMap;
+  scene.background = envMap;
+})
 
 const gltfLoader = new GLTFLoader();
 
@@ -67,6 +74,10 @@ const gltfLoader = new GLTFLoader();
 //     console.error('Model failed to load:', error)
 //   }
 // )
+
+//envirmental map
+
+
 const danceBtn = document.querySelector("#dance");
 const deathBtn = document.querySelector("#death");
 const runningBtn  = document.querySelector("#running");
@@ -82,7 +93,18 @@ gltfLoader.load("/model.glb",(gltf) => {
   const  model = gltf.scene;
   scene.add(model);
   console.log(gltf.animations);
-   model.position.set(0,-1,0)
+   model.position.set(0,-0.72,0);
+   model.scale.set(0.5,0.3,0.5);
+   //model scaling gui folder
+const modelpositionFolder = gui.addFolder("model position");
+modelpositionFolder.add(model.position,"x").min(-3).max(3).name("position x");
+modelpositionFolder.add(model.position,"y").min(-3).max(3).name("position y");
+modelpositionFolder.add(model.position,"z").min(-3).max(3).name("position z");
+   //model scaling gui folder
+const modelScaleFolder = gui.addFolder("model scale");
+modelScaleFolder.add(model.scale,"x").min(-3).max(3).name("scale x");
+modelScaleFolder.add(model.scale,"y").min(-3).max(3).name("scale y");
+modelScaleFolder.add(model.scale,"z").min(-3).max(3).name("scale z");
    danceBtn.addEventListener("click",()=>{
       if(gltf.animations && gltf.animations.length){
     console.log("action")
@@ -155,6 +177,7 @@ gltfLoader.load("/model.glb",(gltf) => {
 console.log("model error.",error);
 })
 
+
 const geometry = new THREE.SphereGeometry(0.6, 32, 16);
 const material = new THREE.MeshMatcapMaterial({color:"#ffffff",
 matcap:diffTexture,
@@ -219,17 +242,17 @@ const renderer = new THREE.WebGLRenderer({ canvas });
 renderer.setSize(window.innerWidth,window.innerHeight);
 renderer.render(scene,camera);
 
-renderer.shadowMap.enabled = true;
-directionalLight.castShadow = true;
-ball.castShadow = true;
-ground.receiveShadow = true;
+// renderer.shadowMap.enabled = true;
+// directionalLight.castShadow = true;
+// ball.castShadow = true;
+// ground.receiveShadow = true;
 
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.dampingFactor = 1;
 function animate() {
     timer.update();
     const delta = timer.getDelta();
-    if(mixer){
+    if( mixer){
       mixer.update(delta);
     }
     // cube.rotation.x += delta * 1;
