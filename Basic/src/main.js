@@ -3,7 +3,7 @@ import * as THREE from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import GUI from 'lil-gui'
 import { color } from 'three/src/nodes/tsl/TSLCore.js';
-
+import { HDRLoader } from 'three/addons/loaders/HDRLoader.js';
 // import { float } from 'three/src/nodes/tsl/TSLCore.js';
 
 const timer = new THREE.Timer();
@@ -58,18 +58,26 @@ directionalLightFolder.add(directionalLight.position,'z').min(-3).max(3).name("l
 const pointLight = new THREE.PointLight("#00ff00",2,10);
 pointLight.position.set(2,2,2);
 scene.add(pointLight);
-const pointLightHelper = new THREE.PointLightHelper(pointLight);
-scene.add(pointLightHelper);
+// const pointLightHelper = new THREE.PointLightHelper(pointLight);
+// scene.add(pointLightHelper);
 
-const pointLightRotationFolder  = gui.addFolder("pointLightRotation");
-pointLightRotationFolder.add(pointLight.rotation,'x').min(-3).max(3).name("lightrotation x");
-pointLightRotationFolder.add(pointLight.rotation,'y').min(-3).max(3).name("lightrotation y");
-pointLightRotationFolder.add(pointLight.rotation,'z').min(-3).max(3).name("lightrotation z");
-const pointLightFolder  = gui.addFolder("position");
-pointLightFolder.add(pointLight.position,'x').min(-3).max(3).name("lightposition x");
-pointLightFolder.add(pointLight.position,'y').min(-3).max(3).name("lightposition y");
-pointLightFolder.add(pointLight.position,'z').min(-3).max(3).name("lightposition z");
+// const pointLightRotationFolder  = gui.addFolder("pointLightRotation");
+// pointLightRotationFolder.add(pointLight.rotation,'x').min(-3).max(3).name("lightrotation x");
+// pointLightRotationFolder.add(pointLight.rotation,'y').min(-3).max(3).name("lightrotation y");
+// pointLightRotationFolder.add(pointLight.rotation,'z').min(-3).max(3).name("lightrotation z");
+// const pointLightFolder  = gui.addFolder("position");
+// pointLightFolder.add(pointLight.position,'x').min(-3).max(3).name("lightposition x");
+// pointLightFolder.add(pointLight.position,'y').min(-3).max(3).name("lightposition y");
+// pointLightFolder.add(pointLight.position,'z').min(-3).max(3).name("lightposition z");
 // //3-D object - mesh (geometry,material);
+
+//envirmental map;
+const hdrLoader = new HDRLoader();
+hdrLoader.load("./envMap.hdr",(envMap) =>{
+    envMap.mapping =  THREE.EquirectangularReflectionMapping;
+    scene.environment = envMap;
+    // scene.background = envMap;
+});
 //geomatry 
 const geometry = new THREE.BoxGeometry(1,1,1);
 // const geometry = new THREE.SphereGeometry( 15, 32, 16 );
@@ -84,8 +92,9 @@ const geometry = new THREE.BoxGeometry(1,1,1);
 // geometry.setAttribute("position",new THREE.BufferAttribute(positionArray,3))
 // //material 
 const material = new THREE.MeshStandardMaterial({
-color:"rgb(255, 6, 6)"
-  
+color:"rgb(255, 6, 6)",
+  roughness:0.1,
+  metalness:0.9,
 });
 // //mesh 
 const cube = new THREE.Mesh(geometry, material);
@@ -151,7 +160,11 @@ window.addEventListener("resize", () => {
     camera.updateProjectionMatrix();
 
     renderer.setSize(size.width, size.height);
-})
+});
+
+
+
+
 function animate() {
     timer.update();
     const delta = timer.getDelta();
