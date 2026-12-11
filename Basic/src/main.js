@@ -91,11 +91,11 @@ const geometry = new THREE.BoxGeometry(1,1,1);
 // };
 // geometry.setAttribute("position",new THREE.BufferAttribute(positionArray,3))
 // //material 
-const material = new THREE.MeshStandardMaterial({
-color:"rgb(255, 6, 6)",
-  roughness:0.1,
-  metalness:0.9,
-});
+// const material = new THREE.MeshStandardMaterial({
+// color:"rgb(255, 6, 6)",
+//   roughness:0.1,
+//   metalness:0.9,
+// });
 // //mesh 
 const cube = new THREE.Mesh(geometry, material);
 scene.add(cube);
