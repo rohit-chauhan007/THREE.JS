@@ -1,9 +1,9 @@
 import { defineConfig } from 'vite'
+import glsl from 'vite-plugin-glsl'
 
-// https://vite.dev/config/
 export default defineConfig({
+  plugins: [glsl()],
   devtools: {
-    // Remove this `apply` property to enable devtools for build as well
     apply: 'serve',
   },
 })
